@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Task 1 Vocabulary Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Newsreader:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17365d;--blue:#2874a6;--paper:#f6f9fc;--card:#fff;--line:#d5e1ec;--ok:#e8f6f1;--okb:#218c74;--bad:#fdeeec;--badb:#c0392b;--tx:#1d2b3a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--tx);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+header{background:var(--ink);color:#fff;padding:48px 20px 40px}
+.wrap{max-width:1000px;margin:auto}
+h1{font:700 clamp(30px,6vw,52px)/1.1 Newsreader,Georgia,serif;margin:0 0 12px}
+header p{margin:0;max-width:60ch;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px}
+nav .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#q{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;font:inherit;direction:ltr}
+#q:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+select{padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff;max-width:100%}
+main{padding:24px 20px 60px}
+section{margin-top:44px}
+h2{font:700 30px/1.2 Newsreader,Georgia,serif;color:var(--ink);margin:0 0 6px;direction:ltr;border-bottom:3px solid var(--blue);padding-bottom:6px}
+.intro{margin:8px 0 16px;direction:rtl}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.term{font:700 21px/1.3 Newsreader,Georgia,serif;color:var(--ink);direction:ltr;text-align:left}
+.use{direction:rtl;text-align:right;margin:4px 0 8px}
+.ex,.nt{border-inline-start:4px solid;padding:7px 10px;margin-top:8px;border-radius:4px;font-size:15px}
+.ex{background:var(--ok);border-color:var(--okb);direction:ltr;text-align:left;font-family:Newsreader,Georgia,serif;font-size:17px;font-style:italic}
+.nt{background:var(--bad);border-color:var(--badb);direction:rtl;text-align:right}
+.tip{background:#eaf2f8;border:1px solid var(--blue);border-radius:8px;padding:12px 16px;margin:16px 0;direction:rtl}
+.tip b{color:var(--ink)}
+.hide{display:none}
+#none{display:none;text-align:center;padding:40px;color:#555}
+footer{text-align:center;padding:24px;color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>IELTS Academic Writing Task 1<br>Vocabulary Bank</h1>
+<p>كل كلمة هنا معاها: إمتى نستخدمها، مثال كامل، وتنبيه لو فيه غلطة شائعة (زي علامات الترقيم أو الـ preposition).</p>
+</div></header>
+<nav><div class="wrap">
+<input id="q" type="search" placeholder="Search a word or example..." aria-label="Search">
+<select id="jump" aria-label="Jump to section"></select>
+</div></nav>
+<main><div class="wrap" id="app"></div><div id="none">مفيش نتائج. جرب كلمة تانية.</div></main>
+<footer>IELTS Task 1 Vocabulary Bank</footer>
+
+<script>
+// [term, usage (Arabic), example, optional warning]
+const S=[
+{t:"Introducing the Visual",i:"أول جملة في الـ report: بتعيد صياغة سؤال الـ Task من غير ما تنقله حرفيًا.",tip:"ماتبدأش بـ <b>This is a graph</b>. استخدم فعل + نوع الرسم + الموضوع + الفترة الزمنية. غيّر كلمات السؤال (paraphrase).",
+x:[
+["The chart illustrates","بتقدم بيانات في bar chart أو pie chart. ممكن تكمل بـ how أو the proportion of.","The chart illustrates how energy was used in three countries in 2020."],
+["The graph shows","أشهر فعل للـ line graph، وبيتبعه عادة التغيير عبر الزمن.","The graph shows changes in house prices between 1990 and 2010."],
+["The diagram depicts","للـ process أو الرسم التوضيحي. depict معناها تصوّر الشيء بصريًا.","The diagram depicts how cement is produced."],
+["The table presents","مخصوصة للـ table لأنه بيعرض أرقام في صفوف وأعمدة.","The table presents data on tourist numbers in five cities."],
+["The map illustrates","للـ map اللي بيوضح مكان أو مدينة قبل وبعد.","The maps illustrate changes to a village between 1980 and 2020."],
+["provide information about","مفيدة لما الرسم فيه كذا نوع بيانات. فاعلها دايمًا The data/figures وبنستخدمها في الجمع.","The figures provide information about internet use by age group.","data وfigures بنعاملهم كجمع مع provide، مش provides."],
+["The diagram outlines","لما الـ process بيعرض الخطوط العامة من غير تفاصيل كتير.","The diagram outlines the main stages in recycling plastic."]
+]},
+{t:"Comparison and Contrast Linkers",i:"كلمات بتربط فكرتين. الأهم تعرف مكانها في الجملة وعلامة الترقيم قبلها وبعدها.",tip:"<b>قاعدة ذهبية:</b> whereas وwhile بيربطوا جملتين في جملة واحدة. بنحط كومة <b>قبلهم</b> (,). أما by contrast وin contrast فبيبدأوا جملة جديدة بعد نقطة، وبعدهم كومة.",
+x:[
+["Whereas","بنستخدمها لما تقارن شيئين مختلفين تمامًا داخل جملة واحدة. بتيجي في <b>نص</b> الجملة بعد كومة، مش بعد نقطة.","Sales of cars rose, whereas sales of bikes fell.","غلط: Cars rose. Whereas bikes fell. لأن whereas مش بتبدأ جملة جديدة بعد نقطة. ممكن تبدأ الجملة بيها لو الجملة الأولى كاملة: Whereas cars rose, bikes fell."],
+["While","زي whereas بس أخف. بتقارن داخل نفس الجملة، وبتيجي بعد كومة في النص أو في أول الجملة.","The figure for men increased, while the figure for women declined.","لو بدأت بيها لازم كومة في نص الجملة: While A rose, B fell."],
+["By contrast","بنستخدمها في <b>أول جملة جديدة</b> بعد نقطة لما تعرض الفكرة المعاكسة للجملة اللي قبلها.","Coal use fell sharply. By contrast, solar power grew steadily.","لازم كومة بعدها. وماتحطهاش مع كومة قبلها بدل النقطة."],
+["In contrast to","بتيجي قبل اسم أو شيء، مش جملة كاملة. بعدها noun.","In contrast to Spain, Japan recorded a decrease.","بعدها اسم: In contrast to Spain. مش In contrast to Spain rose."],
+["Compared with / to","للمقارنة بين رقمين أو سنتين، وبتيجي غالبًا في أول الجملة قبل كومة.","Compared with 2000, the figure was much higher in 2020.","لازم الشيئين المقارنين يبقوا من نفس النوع. قارن الأرقام بالأرقام."],
+["Similarly","لما فيه شيئين متشابهين. بتبدأ جملة جديدة بعد نقطة وبعدها كومة.","Rail travel rose. Similarly, bus use increased.","نفس القاعدة مع Likewise."],
+["Likewise","نفس معنى similarly. استخدمها بالتبادل علشان تتجنب التكرار.","Spain saw a rise. Likewise, Italy recorded growth.",""],
+["Respectively","في آخر الجملة، لما تربط شيئين بشيئين بنفس الترتيب. لازم الترتيب يتطابق.","Males and females made up 40% and 60% respectively.","الترتيب مهم: 40% للرجال و60% للنساء. بتيجي في آخر الجملة بعد كومة."],
+["X times as high as","للمقارنة بالأضعاف. بتحتاج as ... as أو أن تقول times higher than.","The figure for 2020 was twice as high as that for 2000.","استخدم that أو those بدل ما تكرر الاسم: that for 2000."],
+["Higher / lower than","أبسط مقارنة بين رقمين. قبلها تقدر تضيف slightly أو considerably.","Imports were considerably higher than exports.",""]
+]},
+{t:"Line Graph: Upward Trends",i:"الأفعال والأسماء اللي بنوصف بيها الزيادة. نوّع بينهم بدل ما تكرر increase.",tip:"كل فعل ممكن تحوله لاسم: rise ← a rise. اللغتين صح: <i>Sales rose sharply</i> أو <i>There was a sharp rise in sales</i>.",
+x:[
+["Rise","فعل عادي للزيادة. ملوش مفعول به مباشر، يعني بنقول rose مش rose the number.","The number of users rose from 20 to 50.","rise فعل لازم (rose, risen). ماتقولش rise the price."],
+["Increase","أكثر كلمة آمنة وعامة. نفس الكلمة فعل واسم، والاسم بيتنطق بتشديد على أول مقطع.","Sales increased by 10% in 2015.",""],
+["Grow","كويسة للأشياء اللي بتنمو بشكل مستمر زي السكان والاقتصاد.","The population grew steadily over the decade.",""],
+["Climb","زيادة تدريجية للأعلى، فيها إحساس بالصعود خطوة بخطوة.","Prices climbed to 100 dollars by 2018.",""],
+["Soar","زيادة كبيرة وسريعة جدًا. استخدمها بحذر وبس للقفزات الحادة.","Online sales soared to 500 million in 2020.","لو الزيادة بسيطة ماتستخدمهاش. soar معناها قفزة كبيرة."],
+["Surge","زيادة مفاجئة وقوية، غالبًا في وقت قصير.","Demand surged in the final quarter.",""],
+["Rocket","أقوى من soar. زيادة عنيفة وسريعة جدًا.","Mobile use rocketed to 90% within a year.","غير رسمية شوية. استخدمها مرة واحدة بس."],
+["Go up","بسيطة وغير رسمية. تنفع لو عايز تنوع، بس الأفضل rise أو increase في الـ writing.","The rate went up gradually.",""]
+]},
+{t:"Line Graph: Downward Trends",i:"أفعال النقصان. اختار حسب شدة النقص وسرعته.",tip:"<b>السرعة:</b> drop وdecline عاديين، dip نقص صغير ومؤقت، plunge وplummet نقص حاد جدًا.",
+x:[
+["Fall","أبسط فعل للنقصان (fell, fallen). لازم بعده from, to أو by.","The figure fell from 60 to 30.",""],
+["Decrease","فعل رسمي ومحايد. بيناسب الأرقام والنسب.","Unemployment decreased by 5%.",""],
+["Decline","نقص تدريجي ومستمر. غالبًا مع الصناعات والأعداد.","The number of readers declined steadily.",""],
+["Drop","نقص ملحوظ وسريع نوعًا ما. بنضيف معاها sharply.","The price dropped sharply in March.",""],
+["Dip","نقص صغير ومؤقت. الرقم بيرجع يطلع بعدها غالبًا.","Sales dipped slightly in June before recovering.","ماتستخدمهاش لنقص كبير."],
+["Plunge","نقص حاد جدًا. ينفع مع أرقام بتنزل بشكل ضخم.","Profits plunged to 5 million.",""],
+["Plummet","نفس plunge. سقوط سريع وكبير.","Prices plummeted in 2009.","لو النقص بسيط ماتستخدمهاش."],
+["Go down","بديل بسيط بس غير رسمي. استخدمه قليل.","The rate went down gradually.",""]
+]},
+{t:"Stability and Fluctuation",i:"لما الرقم مش بيتغير أو بيطلع وينزل كتير.",tip:"في الـ overview، الاستقرار والتذبذب من أهم الحاجات اللي تتذكر.",
+x:[
+["Remain stable","بتوصف رقم ما اتغيرش. بعدها at + الرقم.","The rate remained stable at 50%.","remain بعدها at + رقم، مش to."],
+["Remain constant","نفس المعنى. أقوى لما الرقم ثابت تمامًا.","The figure remained constant at 20 million.",""],
+["Level off","لما الرقم كان بيتغير وبعدين استقر. فيه تغيير قبل الاستقرار.","Sales rose, then levelled off at 80.","ماتستخدمهاش لو الرقم ثابت من الأول."],
+["Plateau","نفس level off لكنها تفيد وصول لمرحلة مسطحة بعد ارتفاع.","The figure reached a plateau at 100 in 2015.","ممكن تتقال plateau at أو reach a plateau."],
+["Fluctuate","الرقم بيطلع وينزل بشكل غير منتظم. بعدها between أو around.","Prices fluctuated between 30 and 50.","اذكر المدى: between A and B علشان تكون الجملة مفيدة."],
+["Show little change","لما الرقم تقريبًا ما اتغيرش. بتناسب مقارنة بين خطين.","The figure for Italy showed little change.",""]
+]},
+{t:"Degree and Speed of Change",i:"الصفات والـ adverbs اللي بتوضح قد إيه التغيير كبير وسريع. صفة مع noun، وadverb مع فعل.",tip:"<b>الشكلين:</b> a sharp rise (صفة + اسم) = rose sharply (فعل + adverb). ماتخلطهمش.",
+x:[
+["Significant / significantly","تغيير كبير ومهم يتلاحظ. أفضل كلمة آمنة للتغيير الواضح.","There was a significant rise in sales.",""],
+["Substantial / substantially","كبير بوضوح. مناسبة للأرقام الضخمة.","Costs fell substantially after 2010.",""],
+["Dramatic / dramatically","تغيير حاد جدًا ومثير. استخدمها لأكبر تغيير في الرسم.","The figure rose dramatically in 2020.","ماتكررهاش. مرة واحدة تكفي."],
+["Sharp / sharply","تغيير سريع في وقت قصير. شائعة جدًا.","Exports dropped sharply.",""],
+["Gradual / gradually","تغيير بطيء عبر فترة طويلة.","The number of students increased gradually.",""],
+["Steady / steadily","تغيير منتظم بنفس الوتيرة من غير قفزات.","Prices rose steadily over the decade.","steady مش معناها ثابت. معناها منتظم."],
+["Slight / slightly","تغيير بسيط. بتناسب فرق صغير.","There was a slight fall in the final year.",""],
+["Marginal / marginally","أصغر من slight. كلمة رسمية للفرق الضئيل.","The figure rose marginally.",""],
+["Rapid / rapidly","سريع. بيركز على السرعة مش الحجم.","The population grew rapidly.",""],
+["Negligible","لا يكاد يُلاحظ. صفة بس، مفيش adverb منها.","The change was negligible.",""]
+]},
+{t:"Peaks and Lowest Points",i:"أعلى وأقل نقطة في الرسم. دايمًا اذكر الرقم والسنة.",tip:"<b>peak</b> بتيجي فعل (peaked at) واسم (a peak of). بعد peak at دايمًا رقم.",
+x:[
+["Peak at","فعل: الرقم وصل لأعلى نقطة عند قيمة معينة.","Sales peaked at 90 in July.",""],
+["Reach a peak of","نفس المعنى بصيغة اسم.","The figure reached a peak of 80 in 2005.","a peak of + رقم، مش peak to."],
+["Hit a high of","أسلوب أقل رسمية قليلًا لأعلى قيمة.","Prices hit a high of 200 dollars.",""],
+["Reach a low of","أقل قيمة في الرسم.","The rate reached a low of 5%.",""],
+["Hit a low of","نفس reach a low بصيغة حيوية.","Sales hit a low of 10 units in 2009.",""],
+["Highest / lowest point","بتناسب الجمل اللي بتحتاج وصف عام.","The lowest point was recorded in 2012.",""]
+]},
+{t:"Prepositions with Numbers",i:"أكتر غلطة في Task 1. كل preposition ليها وظيفة محددة.",tip:"<b>by</b> = مقدار التغيير. <b>to</b> = الرقم النهائي. <b>from...to</b> = البداية والنهاية. <b>at</b> = رقم ثابت أو قمة.",
+x:[
+["increase by","بعدها مقدار الزيادة، مش الرقم النهائي.","Sales increased by 20.","increased by 20 = زاد 20، مش وصل 20."],
+["increase to","بعدها الرقم اللي وصله.","Sales increased to 50.","لو كان 30 وبقى 50 يبقى: increased by 20 to 50."],
+["from A to B","بتوضح البداية والنهاية مع بعض.","The rate rose from 10% to 25%.",""],
+["peak at","قمة عند قيمة.","The figure peaked at 80.",""],
+["remain at","ثابت عند قيمة.","The rate remained at 50.",""],
+["between A and B","لفترة زمنية أو مدى قيم. بنستخدم and مش to.","Sales rose between 2000 and 2010.","غلط: between 2000 to 2010."],
+["in / during","in لسنة أو شهر. during لفترة. مفيش preposition لو كتبت since أو by.","Exports fell in 2008.",""],
+["at the age of","لأعمار في الرسوم اللي فيها فئات عمرية.","Usage was highest among those aged 20 to 29.","aged 20 to 29 تعني من عمر 20 لـ 29."]
+]},
+{t:"Bar Charts and Ranking",i:"المقارنة بين فئات أو دول أو سنين. ركز على الأعلى والأقل وأي رقمين متشابهين.",tip:"ماتذكرش كل عمود. اختار الأعلى والأقل وأي تشابه واضح.",
+x:[
+["The highest figure","لأكبر قيمة في الرسم. بتتبعها بـ was recorded in أو belonged to.","The highest figure was recorded in Japan.",""],
+["The lowest figure","نفسها لأصغر قيمة.","The lowest figure belonged to Brazil.",""],
+["Outnumber","لما فئة عددها أكبر من فئة تانية. المفعول به لازم يتحدد.","Women outnumbered men in every age group.","outnumber فعل متعدٍّ. ماتحطش بعده than."],
+["Exceed","تجاوز رقمًا معينًا أو فئة تانية.","Imports exceeded exports by 10 million.","exceed بعدها المفعول مباشرة من غير preposition."],
+["Surpass","تفوق على فئة تانية بعد ما كانت أقل.","Solar power surpassed coal in 2020.",""],
+["Rank first","احتل المركز الأول. بتناسب الترتيب.","Tea ranked first among hot drinks.",""],
+["Followed by","لسرد الترتيب في جملة واحدة.","Spain led the table, followed by France.","بنستخدمها بعد كومة."],
+["Closely followed by","لما الفرق بين الأول والتاني بسيط.","Coffee was the most popular, closely followed by tea.",""],
+["Be comparable to","لما رقمين متقاربين جدًا.","The figure for Italy was comparable to that for Spain.",""]
+]},
+{t:"Pie Charts and Proportions",i:"النِّسب والحصص من مجموع كلي. استخدم أفعال تمثيل النسبة.",tip:"<b>مهم:</b> التغيير من 20% إلى 30% هو زيادة 10 percentage points، مش 10%. لو الرسم فيه نسب بس، قول: rose by 10 percentage points.",
+x:[
+["Account for","أشهر فعل للنسبة المئوية. ماينفعش معاها تيجي بعدها by.","Food accounted for 40% of spending.","account for + النسبة. مش account of."],
+["Make up","نفس المعنى بشكل أخف. فعل جملة.","Transport made up a quarter of the total.",""],
+["Constitute / Represent","رسميين أكثر. بيناسبوا الجمل اللي فيها الفاعل مجموعة.","Housing represented the largest share.",""],
+["Comprise","الكل بيتكون من أجزاء: الكل هو الفاعل.","The budget comprises five main categories.","comprise مش بتتبعها of. غلط: is comprised of في الـ formal."],
+["The largest / smallest share","لأكبر وأصغر نسبة.","Rent had the largest share of expenses.",""],
+["A majority / a minority of","أغلبية أو أقلية. بنحط بعدها of + اسم جمع.","A majority of respondents chose online shopping.","a majority of respondents are..., لأن الفعل بيتبع الجمع."],
+["Just over / just under half","نسبة قريبة من النصف. بتبين الدقة من غير ذكر الرقم بالظبط.","Just under half of users were aged 18 to 24.",""],
+["One in three","طريقة بديلة للنسبة. تساوي ثلث.","One in three people preferred trains.",""],
+["The proportion of","لما تقارن شارتين. بتتبعها of + اسم.","The proportion of renewable energy rose.",""]
+]},
+{t:"Tables",i:"جداول فيها أرقام كتير. اختار بذكاء.",tip:"<b>ماتكتبش كل الأرقام.</b> اختار الأعلى والأقل وأي مقارنة مهمة، وغطي كل أعمدة أو صفوف الجدول بشكل عام.",
+x:[
+["The figures indicate","بتبدأ بيها جملة تلخص الأرقام.","The figures indicate that Canada had the highest rate.","figures جمع، فالفعل indicate مش indicates."],
+["The corresponding figure","لما تقارن رقم برقم المقابل له في فئة تانية.","In Japan, the corresponding figure was 12%.",""],
+["The respective figures","لما تذكر رقمين لفئتين بنفس الترتيب.","The respective figures for men and women were 20 and 30.",""],
+["A marked difference","فرق واضح بين رقمين.","There was a marked difference between urban and rural areas.",""],
+["A similar pattern","لما يتكرر نفس الاتجاه في صفوف مختلفة.","A similar pattern can be seen in Spain.",""],
+["Recorded","فعل مناسب للقيم المسجلة في الجداول.","Norway recorded the lowest figure.","بعدها اسم الدولة أو الفئة كفاعل."]
+]},
+{t:"Maps",i:"خرائط بتوضح التغيير بين وقتين. غالبًا بنستخدم الـ passive لأننا ما نعرفش مين عمل التغيير.",tip:"<b>Passive:</b> was/were + past participle. The park was expanded. (مش The council expanded the park، لأن الرسم ما بيذكرش المجلس).",
+x:[
+["Construct / build","إنشاء شيء جديد. construct أرسمي أكتر.","A new road was constructed to the north.","construct = بناء شيء جديد، مش تحويل شيء قديم."],
+["Demolish / knock down","هدم مبنى بالكامل.","The old factory was demolished.",""],
+["Replace A with B","شيل A وحط B مكانه. ممكن replace A by B.","The factory was replaced by a shopping centre.","المحذوف يجي أول مع replaced by: A was replaced by B."],
+["Convert A into B","تغيير استخدام شيء من غير هدمه بالكامل.","The farmland was converted into housing.","convert مش نفس replace."],
+["Relocate","نقل شيء من مكان لمكان تاني.","The car park was relocated to the east.",""],
+["Expand / extend","expand يكبر الحجم. extend يمد الطول.","The park was expanded. The road was extended.",""],
+["To the north / east of","اتجاه نسبة لمكان تاني. لازم of بعدها.","A school was built to the east of the park.","غلط: to the east the park."],
+["Adjacent to / next to","جنب شيء مباشرة.","The library is adjacent to the town hall.",""],
+["Opposite","قبالة شيء عبر طريق أو نهر.","The cafe is opposite the station.","opposite مفيش بعدها to."],
+["In the north-east corner","لتحديد ركن في الخريطة.","A pond appears in the north-east corner.",""],
+["Surrounded by","محاط بأشياء من كل الجهات.","The lake is surrounded by trees.",""]
+]},
+{t:"Process Diagrams",i:"عمليات صناعية أو طبيعية. اكتب بالـ present passive ورتب المراحل.",tip:"<b>مهم:</b> لا تضيف مراحل أو مواد مش في الرسم. اوصف اللي معروض بس. وابدأ بـ Initially وانهي بـ Finally.",
+x:[
+["Initially / To begin with","أول مرحلة. بنحط كومة بعدها.","Initially, the raw materials are collected.","استخدم مرة واحدة بس في بداية الوصف."],
+["Next / Then","للانتقال لمرحلة بعد التانية. then مش بتبدأ جملة بكومة لازم دايمًا.","Next, the mixture is heated.","Then بتتحط بين الفاعل والفعل أو في أول الجملة."],
+["Following this","بعد المرحلة اللي فاتت. بتبدأ جملة جديدة.","Following this, the liquid is filtered.","بعدها كومة. لو بعدها اسم استخدم Following this stage."],
+["Once this is completed","للمرحلة اللي بتحصل بمجرد انتهاء اللي قبلها.","Once this is completed, the product is packaged.",""],
+["Finally","آخر مرحلة.","Finally, the goods are distributed.","ماتكتبهاش لو الدورة مستمرة (cycle)."],
+["Be passed through","شيء بيعدي من خلال جهاز أو فلتر.","The water is passed through a filter.","through مش in."],
+["Be fed into","ادخال مادة جوه ماكينة.","The corn is fed into a machine.",""],
+["Be exposed to","تعريض لشيء زي الحرارة أو الضوء.","The leaves are exposed to sunlight.",""],
+["Be heated to","التسخين لدرجة معينة. بعدها to + الدرجة.","The mixture is heated to 100 degrees.","heated to الدرجة، مش at."],
+["Evaporate / condense","تبخر وتكثف. للدورات الطبيعية.","Water evaporates and then condenses into clouds.","فعلين لازمين، مفيش passive لهم."],
+["A continuous cycle","عملية دائرية بدون بداية أو نهاية.","The diagram shows a continuous cycle.","مفيش first stage ولا final stage في الـ cycle."]
+]},
+{t:"Mixed Charts and Linking",i:"لما تكون عندك رسمين أو أكتر. اربط بينهم بدل ما تصفهم منفصلين.",tip:"في المقارنات: Meanwhile وIn addition بتبدأ جملة جديدة بعد نقطة وبعدها كومة. أما While وWhereas بيربطوا جملتين وبتسبقهم كومة.",
+x:[
+["Meanwhile","لما حاجتين بيحصلوا في نفس الوقت. بتبدأ جملة جديدة.","Sales rose. Meanwhile, costs fell.",""],
+["In addition","لإضافة معلومة. بنستخدمها بعد نقطة.","In addition, the second chart shows a rise in profit.","in addition to + اسم تختلف: In addition to sales, ..."],
+["Furthermore","للإضافة بشكل رسمي. ماتستخدمهاش كتير.","Furthermore, the figures for Asia were stable.",""],
+["Both charts indicate","لما الرسمين بيوصلوا لنفس النتيجة.","Both charts indicate that tourism is growing.","both + جمع."],
+["This contrasts with","لما رسم بيعاكس التاني. this بتشير للفكرة السابقة.","Exports fell. This contrasts with the rise in imports.",""],
+["Be consistent with","لما رقمين أو اتجاهين متوافقين.","This is consistent with the increase in income.",""]
+]},
+{t:"Grammar and Precision",i:"قواعد صغيرة بتفرق في الـ band score.",tip:"",
+x:[
+["The number of / A number of","The number of + جمع + فعل مفرد. A number of + جمع + فعل جمع.","The number of people is rising. A number of people are leaving.","غلط: The number of people are rising."],
+["Amount vs number","amount مع غير المعدود زي water. number مع المعدود زي people.","The amount of rain fell. The number of cars rose.",""],
+["Fewer vs less","fewer للمعدود. less لغير المعدود.","There were fewer students and less money.",""],
+["Percent vs percentage","percent بعد رقم. percentage اسم عام بدون رقم.","A 20 percent rise. The percentage rose.","a percentage of 20% غلط."],
+["Rise vs raise","rise فعل لازم. raise يحتاج مفعول.","Prices rose. The company raised prices.",""],
+["Past vs present","السنة في الماضي = past simple. المستقبل = will أو is expected to.","Sales rose in 2010. Sales are expected to rise by 2030.",""],
+["That / those","علشان ماتكررش الاسم في المقارنة.","The figure for Spain was higher than that for Italy.","that لمفرد. those لجمع."]
+]},
+{t:"Overview Phrases",i:"الـ overview من أهم أجزاء الـ report. بتلخص الاتجاه العام من غير أرقام كتير.",tip:"<b>الـ overview لازم يبقى في فقرة لوحده.</b> مفيش رأي شخصي، ومفيش تفسير للأسباب.",
+x:[
+["Overall","في أول الفقرة. بنحط كومة بعدها.","Overall, sales of cars rose while sales of bikes fell.",""],
+["It is clear that","لتقديم أهم نتيجة مباشرة.","It is clear that renewable energy grew fastest.",""],
+["The most noticeable feature","لأبرز سمة في الرسم.","The most noticeable feature is the rise in tourism.","ماتحطش أرقام تفصيلية بعدها."],
+["It is worth noting that","لنقطة لافتة بس مش أساسية.","It is worth noting that the figure for Asia remained stable.",""],
+["In general","نفس معنى overall.","In general, urban populations were larger.",""],
+["The process begins with... and ends with","في الـ process بنحدد البداية والنهاية.","The process begins with collecting milk and ends with packaging.",""]
+]}
+];
+
+const app=document.getElementById('app'),jump=document.getElementById('jump'),q=document.getElementById('q'),none=document.getElementById('none');
+jump.innerHTML='<option value="">Jump to section...</option>';
+S.forEach((s,n)=>{
+  const id='s'+n;
+  jump.insertAdjacentHTML('beforeend','<option value="'+id+'">'+s.t+'</option>');
+  let h='<section id="'+id+'"><h2>'+s.t+'</h2><p class="intro">'+s.i+'</p>';
+  if(s.tip)h+='<div class="tip">'+s.tip+'</div>';
+  h+='<div class="grid">';
+  s.x.forEach(e=>{
+    h+='<article class="card"><div class="term">'+e[0]+'</div><div class="use">'+e[1]+'</div><div class="ex">'+e[2]+'</div>'+(e[3]?'<div class="nt">'+e[3]+'</div>':'')+'</article>';
+  });
+  app.insertAdjacentHTML('beforeend',h+'</div></section>');
+});
+jump.onchange=()=>{if(jump.value){document.getElementById(jump.value).scrollIntoView();jump.value=''}};
+q.oninput=()=>{
+  const v=q.value.trim().toLowerCase();let total=0;
+  document.querySelectorAll('section').forEach(sec=>{
+    let c=0;
+    sec.querySelectorAll('.card').forEach(k=>{
+      const ok=!v||k.textContent.toLowerCase().includes(v);
+      k.classList.toggle('hide',!ok);if(ok)c++;
+    });
+    sec.classList.toggle('hide',!c);total+=c;
+  });
+  none.style.display=total?'none':'block';
+};
+</script>
+</body>
+</html>
